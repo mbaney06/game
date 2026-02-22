@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off: #f5f4f0;
+  --border: #e2e0d8;
+  --text: #1a1916;
+  --muted: #888580;
+  --green: #2d6a4f;
+  --green-light: #e8f5ee;
+  --red: #c0392b;
+  --red-light: #fdf0ef;
+  --amber: #b8860b;
+  --amber-light: #fdf8e1;
+  --blue: #1a4a8a;
+  --blue-light: #eef3fb;
+  --accent: #ff5733;
+  --accent-soft: #fff2ef;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== SCREENS ===== */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ===== SETUP SCREEN ===== */
+#screen-setup {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--off);
+}
+
+.setup-card {
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  padding: 40px;
+  max-width: 780px;
+  width: 100%;
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.logo-icon {
+  width: 48px; height: 48px;
+  background: var(--text);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.logo-text span { color: var(--accent); }
+.setup-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.setup-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.archetype-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.arch-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  background: var(--white);
+}
+.arch-card:hover { border-color: var(--text); transform: translateY(-2px); box-shadow: var(--shadow); }
+.arch-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.arch-card .arch-emoji { font-size: 28px; margin-bottom: 8px; }
+.arch-card .arch-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.arch-card .arch-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+.arch-card .arch-bonus { font-size: 11px; color: var(--accent); font-weight: 500; }
+
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: var(--text);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== GAME SCREEN ===== */
+#screen-game {
+  flex-direction: column;
+}
+
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+.topbar-logo span { color: var(--accent); }
+.topbar-info {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.topbar-chip {
+  background: var(--off);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.topbar-chip b { color: var(--text); }
+
+.game-body {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 0;
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .game-body { grid-template-columns: 1fr; }
+  .sidebar-left, .sidebar-right { display: none; }
+}
+
+/* ===== SIDEBARS ===== */
+.sidebar-left, .sidebar-right {
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  overflow-y: auto;
+}
+.sidebar-right { border-right: none; border-left: 1px solid var(--border); }
+
+.sidebar-section { margin-bottom: 24px; }
+.sidebar-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Stats */
+.stat-block { margin-bottom: 14px; }
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.stat-name { font-size: 13px; font-weight: 500; }
+.stat-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+.stat-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.stat-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.fill-green  { background: var(--green); }
+.fill-blue   { background: var(--blue); }
+.fill-amber  { background: var(--amber); }
+.fill-red    { background: var(--red); }
+
+.salary-display {
+  background: var(--off);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.salary-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.salary-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+/* Manager card */
+.manager-card {
+  background: var(--off);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+.mgr-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.mgr-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* Tokens */
+.token-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.token {
+  background: var(--off);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.token.good  { background: var(--green-light);  border-color: var(--green);  color: var(--green); }
+.token.bad   { background: var(--red-light);    border-color: var(--red);    color: var(--red); }
+.token.amber { background: var(--amber-light);  border-color: var(--amber);  color: var(--amber); }
+
+/* Log */
+.log-list { max-height: 320px; overflow-y: auto; }
+.log-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.log-item:last-child { border-bottom: none; }
+.log-item.good  { color: var(--green); }
+.log-item.bad   { color: var(--red); }
+.log-item.event { color: var(--blue); }
+.log-item.mgmt  { color: var(--amber); }
+
+/* Management mode */
+.mgmt-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--amber-light);
+  border: 1px solid #e8c84b;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.mgmt-pill-icon { font-size: 20px; }
+.mgmt-pill-body {}
+.mgmt-pill-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--amber); margin-bottom: 2px; }
+.mgmt-pill-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ===== MAIN AREA ===== */
+.main-area {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+/* Progress track */
+.progress-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.progress-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+.era-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: 'Syne', sans-serif;
+  letter-spacing: 0.5px;
+}
+.era-1 { background: var(--blue-light);  color: var(--blue); }
+.era-2 { background: var(--amber-light); color: var(--amber); }
+.era-3 { background: var(--red-light);   color: var(--red); }
+.era-4 { background: var(--green-light); color: var(--green); }
+
+/* Path board — simplified 40-square visual strip */
+.path-wrap { overflow-x: auto; padding-bottom: 4px; }
+.path {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+}
+.path-sq {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border: 2px solid transparent;
+  position: relative;
+  transition: transform 0.15s;
+  flex-shrink: 0;
+  cursor: default;
+}
+.path-sq.sq-normal   { background: var(--off); border-color: var(--border); }
+.path-sq.sq-gold     { background: var(--amber-light); border-color: #e8c84b; }
+.path-sq.sq-red      { background: var(--red-light);   border-color: #e8a09a; }
+.path-sq.sq-special  { background: var(--blue-light);  border-color: #99b8e8; }
+.path-sq.sq-start    { background: var(--green-light); border-color: var(--green); }
+.path-sq.sq-finish   { background: #fff9e6; border-color: #f0d060; }
+
+.path-sq.player {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(255,87,51,0.2);
+  transform: scale(1.15);
+  z-index: 2;
+}
+.path-sq .sq-num {
+  position: absolute;
+  top: 1px; left: 3px;
+  font-size: 7px;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+/* Section labels on path */
+.path-section { display: flex; flex-direction: column; gap: 4px; }
+.section-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Action card */
+.action-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.action-inner { padding: 24px; }
+.action-sq-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.sq-icon-big {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.sq-icon-big.gold    { background: var(--amber-light); }
+.sq-icon-big.red     { background: var(--red-light); }
+.sq-icon-big.special { background: var(--blue-light); }
+.sq-icon-big.normal  { background: var(--off); }
+
+.sq-info-text {}
+.sq-info-type { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.sq-info-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; }
+
+.event-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.effects-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.effect-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.effect-chip.pos { background: var(--green-light); color: var(--green); }
+.effect-chip.neg { background: var(--red-light);   color: var(--red); }
+.effect-chip.neu { background: var(--blue-light);  color: var(--blue); }
+
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice-btn {
+  background: var(--off);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: 'DM Sans', sans-serif;
+}
+.choice-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.choice-label { font-weight: 600; font-size: 14px; margin-bottom: 3px; display: block; }
+.choice-sub { font-size: 12px; color: var(--muted); }
+
+.roll-area {
+  text-align: center;
+  padding: 32px;
+}
+.roll-hint { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+.dice-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; height: 64px; align-items: center; }
+.die {
+  width: 56px; height: 56px;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+.die.rolling { animation: spin 0.45s ease; }
+@keyframes spin {
+  0%   { transform: rotate(0) scale(1); }
+  30%  { transform: rotate(180deg) scale(1.2); }
+  70%  { transform: rotate(270deg) scale(0.9); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.btn-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: var(--text);
+  color: var(--white);
+  border: none;
+  border-radius: 99px;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.btn-roll:hover:not(:disabled) {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,87,51,0.3);
+}
+.btn-roll:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Skip notice */
+.skip-notice {
+  background: var(--red-light);
+  border: 1px solid #e8a09a;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--red);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* Burnout banner */
+.burnout-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--red-light);
+  border-top: 2px solid var(--red);
+  padding: 10px 24px;
+  font-size: 13px;
+  color: var(--red);
+}
+.burnout-pips { display: flex; gap: 4px; }
+.pip {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+}
+.pip.filled { background: var(--red); }
+
+/* ===== END SCREEN ===== */
+#screen-end {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--off);
+}
+.end-card {
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  padding: 48px 40px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  animation: fadeUp 0.4s ease;
+}
+.end-emoji { font-size: 72px; margin-bottom: 16px; }
+.end-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+.end-sub {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.end-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.end-stat {
+  background: var(--off);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+.end-stat-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
+.end-stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 999;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<!-- =============================== SETUP =============================== -->
+<div id="screen-setup" class="screen active">
+  <div class="setup-card">
+    <div class="logo-row">
+      <div class="logo-icon">🏢</div>
+      <div class="logo-text">Corporate <span>Life</span></div>
+    </div>
+    <p class="setup-sub">A single-player game of career decisions, questionable managers, and meetings that really could have been emails.</p>
+
+    <div class="setup-label">Choose Your Archetype</div>
+    <div class="archetype-grid" id="arch-grid"></div>
+
+    <button class="btn-primary" id="start-btn" onclick="startGame()" disabled>Clock In → Begin Your Journey</button>
+  </div>
+</div>
+
+<!-- =============================== GAME =============================== -->
+<div id="screen-game" class="screen">
+  <div class="topbar">
+    <div class="topbar-logo">Corporate <span>Life</span></div>
+    <div class="topbar-info">
+      <div class="topbar-chip">Turn <b id="tb-turn">1</b></div>
+      <div class="topbar-chip">Square <b id="tb-sq">1</b>/40</div>
+      <div class="topbar-chip" id="tb-arch">🧢 Intern</div>
+    </div>
+  </div>
+
+  <div class="game-body">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar-left">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Your Stats</div>
+        <div class="salary-display">
+          <div class="salary-label">Annual Salary</div>
+          <div class="salary-num" id="disp-salary">$45,000</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-row"><span class="stat-name">🧠 Sanity</span><span class="stat-val" id="disp-sanity">100</span></div>
+          <div class="stat-track"><div class="stat-fill fill-blue" id="bar-sanity" style="width:100%"></div></div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-row"><span class="stat-name">⭐ Clout</span><span class="stat-val" id="disp-clout">5</span></div>
+          <div class="stat-track"><div class="stat-fill fill-amber" id="bar-clout" style="width:5%"></div></div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-row"><span class="stat-name">🏠 Work-Life Balance</span><span class="stat-val" id="disp-wlb">50</span></div>
+          <div class="stat-track"><div class="stat-fill fill-green" id="bar-wlb" style="width:50%"></div></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Your Manager</div>
+        <div class="manager-card">
+          <div class="mgr-name" id="mgr-name">—</div>
+          <div class="mgr-desc" id="mgr-desc">—</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Inventory</div>
+        <div class="token-row" id="token-row">
+          <span style="font-size:12px;color:var(--muted)">Nothing yet.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-area">
+
+      <!-- Progress card -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-title">Career Path</div>
+          <div class="era-badge era-1" id="era-badge">Era 1 · The Grind</div>
+        </div>
+        <div class="path-wrap">
+          <div class="path" id="path"></div>
+        </div>
+      </div>
+
+      <!-- Burnout -->
+      <div class="burnout-bar" id="burnout-bar" style="display:none">
+        <span>⚠️ Burnout meter:</span>
+        <div class="burnout-pips">
+          <div class="pip" id="pip0"></div>
+          <div class="pip" id="pip1"></div>
+          <div class="pip" id="pip2"></div>
+        </div>
+        <span id="burnout-label">0 / 3</span>
+      </div>
+
+      <!-- Action card -->
+      <div class="action-card" id="action-card">
+        <!-- Roll view (default) -->
+        <div class="roll-area" id="roll-area">
+          <div class="roll-hint" id="skip-msg"></div>
+          <div class="dice-row">
+            <div class="die" id="die1">🎲</div>
+            <div class="die" id="die2">🎲</div>
+          </div>
+          <button class="btn-roll" id="roll-btn" onclick="onRoll()">
+            🎲 Roll the Dice
+          </button>
+        </div>
+
+        <!-- Event view (shown after landing) -->
+        <div class="action-inner" id="event-area" style="display:none">
+          <div class="action-sq-info">
+            <div class="sq-icon-big normal" id="ev-icon-wrap">
+              <span id="ev-icon">📋</span>
+            </div>
+            <div class="sq-info-text">
+              <div class="sq-info-type" id="ev-type">Event</div>
+              <div class="sq-info-name" id="ev-title">Something Happened</div>
+            </div>
+          </div>
+          <div class="event-desc" id="ev-desc">Description goes here.</div>
+          <div class="effects-row" id="ev-effects"></div>
+          <div class="choices" id="ev-choices"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar-right">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Management Mode</div>
+        <div class="mgmt-pill">
+          <div class="mgmt-pill-icon" id="mgmt-icon">📈</div>
+          <div class="mgmt-pill-body">
+            <div class="mgmt-pill-name" id="mgmt-name">Growth Mode</div>
+            <div class="mgmt-pill-desc" id="mgmt-desc">Every win comes at a cost. That's "how we grow."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Activity Log</div>
+        <div class="log-list" id="log-list">
+          <div class="log-item">Waiting for your first move...</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =============================== END =============================== -->
+<div id="screen-end" class="screen">
+  <div class="end-card">
+    <div class="end-emoji" id="end-emoji">🏆</div>
+    <div class="end-title" id="end-title">You Made It</div>
+    <div class="end-sub" id="end-sub">Description</div>
+    <div class="end-stats" id="end-stats"></div>
+    <button class="btn-primary" onclick="location.reload()">🔄 Clock In Again</button>
+  </div>
+</div>
+
+<div id="toast">Hello</div>
+
+<script>
+// ================================================================
+// DATA
+// ================================================================
+
+const ARCHETYPES = [
+  { id:'intern',   emoji:'🧢', name:'The Intern Eternal',        desc:'Been here "temporarily" for 3 years.',        bonus:'Start +20 Sanity. No salary raises for 5 turns.', sanity:20, clout:0,  wlb:0,  salary:0 },
+  { id:'data',     emoji:'📊', name:'The Data Guy/Gal',          desc:'Has a slide deck for literally everything.',   bonus:'+8 Clout whenever you beat a Crisis card.', sanity:0,  clout:8,  wlb:0,  salary:3000 },
+  { id:'people',   emoji:'🧸', name:'The People Person',         desc:'HR loves them. Always organizing the potluck.', bonus:'Immune to one Layoff event.', sanity:5,  clout:5,  wlb:15, salary:0 },
+  { id:'quiet',    emoji:'☕', name:'The Quiet Overachiever',    desc:'Does 80% of the work, gets 20% of the credit.', bonus:'Double salary gains, half Clout gains.', sanity:5,  clout:-3, wlb:0,  salary:5000 },
+  { id:'linkedin', emoji:'🦅', name:'The LinkedIn Influencer',   desc:'Posts motivational content every Monday at 8am.', bonus:'+15 Clout, -15 Sanity at start.', sanity:-15,clout:15, wlb:-5, salary:0 },
+  { id:'process',  emoji:'🤖', name:'The Process Improvement Person', desc:'Has automated half their own job. IT has not noticed.', bonus:'Re-roll once per turn on any bad result.', sanity:0,  clout:3,  wlb:5,  salary:2000 },
+];
+
+const MANAGERS = [
+  { name:'Chad — The Micromanager',     desc:'Needs to "jump on a quick call" every few turns. Costs you Sanity.', onTurn: gs => { if(gs.turn%4===0){gs.sanity=clamp(gs.sanity-8); addLog('Chad: "Do you have 5 minutes?" (It was 45 minutes.) -8 Sanity','bad');} } },
+  { name:'Denise — The Delegator',      desc:'Does nothing. You do everything. But oddly you love it.',           onTurn: gs => { if(gs.turn%5===0){gs.wlb=clamp(gs.wlb+5); addLog('Denise delegated again. You handled it. +5 WLB','good');} } },
+  { name:'Greg — The Visionary',        desc:'Changes the strategy every few turns. Your Clout resets.',          onTurn: gs => { if(gs.turn%6===0){gs.clout=Math.max(0,gs.clout-8); addLog('Greg pivoted the strategy. -8 Clout. "New direction."','bad');} } },
+  { name:'Sandra — The Mentor',         desc:'Advocates for you. Automatically boosts salary and clout.',         onTurn: gs => { if(gs.turn%7===0){gs.salary+=3000;gs.clout=clamp100(gs.clout+8); addLog('Sandra advocated for you. +$3k, +8 Clout 🌟','good');} } },
+  { name:'Kevin — The Ghost',           desc:"Hasn't replied to an email in 3 months. Zero effect. You're fine.",  onTurn: gs => {} },
+];
+
+const MGMT_MODES = [
+  { icon:'📈', name:'Growth Mode',       desc:'Salary gains are doubled, but every gain costs 5 WLB.',  apply: gs => { gs.salaryMult=2; } },
+  { icon:'🔄', name:'Pivot Mode',        desc:'Strategy changed. All Clout gains halved this round.',   apply: gs => { gs.cloutMult=0.5; } },
+  { icon:'💸', name:'Cost-Cutting Mode', desc:'WLB passively drops 3 per turn. The snacks are gone.',  apply: gs => { gs.wlbDrain=3; } },
+  { icon:'🔀', name:'Reorg Mode',        desc:'New manager every 5 turns. Nobody knows who reports to whom.', apply: gs => { gs.reorgMode=true; } },
+];
+
+// 40-square board definition
+function buildBoardDef() {
+  const defs = [];
+  for (let i=0;i<40;i++) {
+    if (i===0)  { defs.push({type:'start',  icon:'🏁', name:'Day One',      desc:'You arrive 15 minutes early. You will never do this again.'}); continue; }
+    if (i===39) { defs.push({type:'finish', icon:'🏆', name:'Retirement!',  desc:'You made it. Someone ordered a sheet cake.'}); continue; }
+
+    // Fixed special squares
+    const specials = {
+      4:  {type:'special',icon:'🍕',name:'Free Pizza Friday',       desc:'Sanity +15. It arrived 4 minutes before end of day.', effects:[{s:'sanity',v:15}]},
+      9:  {type:'gold',  icon:'🃏',name:'Performance Review: Exceeds', desc:'You got the highest rating. Your raise is $2k.', effects:[{s:'salary',v:2000},{s:'clout',v:8},{s:'sanity',v:5}]},
+      12: {type:'special',icon:'📅',name:'Mandatory Compliance Training', desc:'A 2009 video. The narrator has frosted tips. Skip next turn.', effects:[{s:'skip',v:1}]},
+      15: {type:'red',   icon:'💀',name:'All-Hands at 7 AM',        desc:'"The CEO is excited to share some news." The snacks budget was cut.', effects:[{s:'sanity',v:-20},{s:'wlb',v:-10}]},
+      18: {type:'gold',  icon:'🃏',name:'Headhunter Calls',          desc:'Someone out there thinks you\'re worth more.', choice:true, id:'headhunter'},
+      22: {type:'special',icon:'⚡',name:'Skipped Lunch (Again)',   desc:'You ate at your desk. Impressive to no one.', effects:[{s:'clout',v:5},{s:'sanity',v:-10},{s:'wlb',v:-10}]},
+      25: {type:'red',   icon:'💀',name:'Reply All Storm',           desc:'87 emails. Karen started it. Skip your next turn.', effects:[{s:'sanity',v:-15},{s:'skip',v:1}]},
+      27: {type:'gold',  icon:'🃏',name:'Promotion!',               desc:'New title. The word "Senior" is now in it. It means the same thing.', effects:[{s:'salary',v:8000},{s:'clout',v:10}]},
+      30: {type:'special',icon:'🏝️',name:'Vacation',               desc:'Out of office: on. Laptop: in the bag anyway.', choice:true, id:'vacation'},
+      32: {type:'red',   icon:'💀',name:'Your Idea Was Stolen',     desc:'That was YOUR slide deck, Karen.', effects:[{s:'clout',v:-15},{s:'sanity',v:-10}]},
+      35: {type:'gold',  icon:'🃏',name:'Side Project Takes Off',  desc:'That thing you built on weekends? People want it.', effects:[{s:'salary',v:5000},{s:'sanity',v:10}]},
+      38: {type:'red',   icon:'💀',name:'Layoff Roulette',          desc:'Roll the dice. HR is watching.', choice:true, id:'layoff'},
+    };
+
+    if (specials[i]) { defs.push(specials[i]); continue; }
+
+    // random squares
+    const r = Math.random();
+    if (r < 0.2)      defs.push({type:'gold', icon:'🃏', name:'Opportunity!', desc:'A random good thing happened at work. Enjoy it.', effects:[{s:'salary',v:1500},{s:'clout',v:5}]});
+    else if (r < 0.4) defs.push({type:'red',  icon:'💀', name:'Crisis!',      desc:'A random bad thing happened. This is fine.', effects:[{s:'sanity',v:-12},{s:'wlb',v:-8}]});
+    else              defs.push({type:'normal',icon:'',   name:`Square ${i+1}`, desc:'An uneventful Tuesday. You attended a standup.', effects:[]});
+  }
+  return defs;
+}
+
+// ================================================================
+// GAME STATE
+// ================================================================
+let G = {};
+let BOARD = [];
+let waiting = false;
+
+function newGame(arch) {
+  BOARD = buildBoardDef();
+  G = {
+    pos: 0,
+    turn: 1,
+    salary: 45000 + arch.salary,
+    sanity: Math.min(100, 100 + arch.sanity),
+    clout:  Math.min(100, Math.max(0, 5 + arch.clout)),
+    wlb:    Math.min(100, Math.max(0, 50 + arch.wlb)),
+    burnouts: 0,
+    arch,
+    manager: pick(MANAGERS),
+    mgmtMode: MGMT_MODES[0],
+    skipTurns: 0,
+    tokens: [],
+    salaryMult: 1,
+    cloutMult: 1,
+    wlbDrain: 0,
+    reorgMode: false,
+    layoffImmune: arch.id === 'people',
+    processReroll: arch.id === 'process',
+    noRaiseLeft: arch.id === 'intern' ? 5 : 0,
+    salaryFrozen: false,
+  };
+}
+
+// ================================================================
+// UI HELPERS
+// ================================================================
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function addLog(msg, cls='') {
+  const list = document.getElementById('log-list');
+  const item = document.createElement('div');
+  item.className = `log-item ${cls}`;
+  item.textContent = `T${G.turn}: ${msg}`;
+  list.insertBefore(item, list.firstChild);
+  while (list.children.length > 30) list.removeChild(list.lastChild);
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function pick(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+function clamp(v) { return Math.min(100, Math.max(0, v)); }
+function clamp100(v) { return Math.min(100, v); }
+function d6() { return Math.floor(Math.random()*6)+1; }
+
+const DICE_EMOJI = ['','⚀','⚁','⚂','⚃','⚄','⚅'];
+
+// ================================================================
+// SETUP
+// ================================================================
+let selectedArch = null;
+
+(function buildArchGrid() {
+  const grid = document.getElementById('arch-grid');
+  ARCHETYPES.forEach(a => {
+    const card = document.createElement('div');
+    card.className = 'arch-card';
+    card.innerHTML = `<div class="arch-emoji">${a.emoji}</div><div class="arch-name">${a.name}</div><div class="arch-desc">${a.desc}</div><div class="arch-bonus">✦ ${a.bonus}</div>`;
+    card.onclick = () => {
+      document.querySelectorAll('.arch-card').forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedArch = a;
+      document.getElementById('start-btn').disabled = false;
+    };
+    grid.appendChild(card);
+  });
+})();
+
+function startGame() {
+  if (!selectedArch) return;
+  newGame(selectedArch);
+  show('screen-game');
+  buildPath();
+  updateUI();
+  applyMgmtMode();
+  document.getElementById('tb-arch').textContent = `${selectedArch.emoji} ${selectedArch.name}`;
+  document.getElementById('mgr-name').textContent = G.manager.name;
+  document.getElementById('mgr-desc').textContent = G.manager.desc;
+  addLog(`Welcome, ${selectedArch.name}! The coffee is lukewarm. It is always lukewarm.`, 'event');
+  showRollArea();
+}
+
+// ================================================================
+// BOARD / PATH
+// ================================================================
+function buildPath() {
+  const path = document.getElementById('path');
+  path.innerHTML = '';
+  BOARD.forEach((sq, i) => {
+    const el = document.createElement('div');
+    el.className = `path-sq sq-${sq.type || 'normal'}`;
+    el.id = `sq${i}`;
+    el.innerHTML = `<span class="sq-num">${i+1}</span>${sq.icon || ''}`;
+    if (i === 0) el.classList.add('player');
+    path.appendChild(el);
+  });
+}
+
+function moveToken(from, to) {
+  document.getElementById(`sq${from}`)?.classList.remove('player');
+  const el = document.getElementById(`sq${to}`);
+  if (el) {
+    el.classList.add('player');
+    el.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+  }
+}
+
+// ================================================================
+// UPDATE UI
+// ================================================================
+function updateUI() {
+  // salary
+  document.getElementById('disp-salary').textContent =
+    G.salary.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  // stats
+  const stats = [
+    ['sanity', 'disp-sanity', 'bar-sanity'],
+    ['clout',  'disp-clout',  'bar-clout'],
+    ['wlb',    'disp-wlb',    'bar-wlb'],
+  ];
+  stats.forEach(([key, did, bid]) => {
+    document.getElementById(did).textContent = Math.round(G[key]);
+    document.getElementById(bid).style.width = clamp(G[key]) + '%';
+  });
+
+  // topbar
+  document.getElementById('tb-turn').textContent = G.turn;
+  document.getElementById('tb-sq').textContent = G.pos + 1;
+
+  // era badge
+  const era = getEra();
+  const eraEl = document.getElementById('era-badge');
+  const eraData = [
+    {cls:'era-1', txt:'Era 1 · The Grind'},
+    {cls:'era-2', txt:'Era 2 · The Climb'},
+    {cls:'era-3', txt:'Era 3 · The Plateau'},
+    {cls:'era-4', txt:'Era 4 · Endgame'},
+  ];
+  eraEl.className = `era-badge ${eraData[era-1].cls}`;
+  eraEl.textContent = eraData[era-1].txt;
+
+  // burnout bar
+  const bb = document.getElementById('burnout-bar');
+  if (G.burnouts > 0) bb.style.display = 'flex';
+  for (let i=0;i<3;i++) {
+    document.getElementById(`pip${i}`).className = 'pip' + (i < G.burnouts ? ' filled' : '');
+  }
+  document.getElementById('burnout-label').textContent = `${G.burnouts} / 3`;
+
+  // tokens
+  const tr = document.getElementById('token-row');
+  if (G.tokens.length === 0) {
+    tr.innerHTML = '<span style="font-size:12px;color:var(--muted)">Nothing yet.</span>';
+  } else {
+    tr.innerHTML = G.tokens.slice(-8).map(t=>`<span class="token ${t.cls}">${t.label}</span>`).join('');
+  }
+}
+
+function getEra() {
+  if (G.pos < 10) return 1;
+  if (G.pos < 20) return 2;
+  if (G.pos < 30) return 3;
+  return 4;
+}
+
+function applyMgmtMode() {
+  G.salaryMult = 1; G.cloutMult = 1; G.wlbDrain = 0; G.reorgMode = false;
+  G.mgmtMode.apply(G);
+  document.getElementById('mgmt-icon').textContent = G.mgmtMode.icon;
+  document.getElementById('mgmt-name').textContent = G.mgmtMode.name;
+  document.getElementById('mgmt-desc').textContent = G.mgmtMode.desc;
+}
+
+// ================================================================
+// ROLL
+// ================================================================
+function showRollArea() {
+  document.getElementById('roll-area').style.display = '';
+  document.getElementById('event-area').style.display = 'none';
+  document.getElementById('roll-btn').disabled = false;
+
+  const sm = document.getElementById('skip-msg');
+  if (G.skipTurns > 0) {
+    sm.textContent = `⚠️ You're serving a mandatory skip (${G.skipTurns} left). Watching the compliance video...`;
+  } else {
+    sm.textContent = 'What fate awaits you in the fluorescent-lit hallways of corporate America?';
+  }
+}
+
+function onRoll() {
+  document.getElementById('roll-btn').disabled = true;
+
+  if (G.skipTurns > 0) {
+    G.skipTurns--;
+    addLog(`Skipping turn — mandatory obligation. ${G.skipTurns} skip(s) remaining.`, 'bad');
+    G.turn++;
+    G.manager.onTurn(G);
+    passiveTick();
+    updateUI();
+    setTimeout(showRollArea, 400);
+    return;
+  }
+
+  const r1 = d6(), r2 = d6();
+  let total = r1 + r2;
+
+  // Animate dice
+  const d1el = document.getElementById('die1');
+  const d2el = document.getElementById('die2');
+  d1el.classList.add('rolling'); d2el.classList.add('rolling');
+  setTimeout(()=>{ d1el.classList.remove('rolling'); d2el.classList.remove('rolling'); }, 450);
+  d1el.textContent = DICE_EMOJI[r1];
+  d2el.textContent = DICE_EMOJI[r2];
+
+  addLog(`Rolled ${r1}+${r2}=${total} — moving ${total} squares.`);
+
+  setTimeout(() => {
+    const oldPos = G.pos;
+    G.pos = Math.min(G.pos + total, 39);
+    moveToken(oldPos, G.pos);
+    G.turn++;
+    G.manager.onTurn(G);
+    passiveTick();
+
+    if (G.pos >= 39) { updateUI(); endGame(); return; }
+
+    // Mgmt mode rotation every 10 turns
+    if (G.turn % 10 === 0) {
+      G.mgmtMode = pick(MGMT_MODES);
+      applyMgmtMode();
+      addLog(`Management Mode changed: ${G.mgmtMode.icon} ${G.mgmtMode.name}`, 'mgmt');
+    }
+    // Reorg
+    if (G.reorgMode && G.turn % 5 === 0) {
+      G.manager = pick(MANAGERS);
+      document.getElementById('mgr-name').textContent = G.manager.name;
+      document.getElementById('mgr-desc').textContent = G.manager.desc;
+      addLog(`🔀 Reorg! New manager: ${G.manager.name}`, 'mgmt');
+    }
+
+    updateUI();
+    triggerSquare(BOARD[G.pos]);
+  }, 550);
+}
+
+function passiveTick() {
+  if (G.wlbDrain > 0) {
+    G.wlb = clamp(G.wlb - G.wlbDrain);
+  }
+  checkBurnout();
+}
+
+// ================================================================
+// SQUARE EVENTS
+// ================================================================
+function triggerSquare(sq) {
+  if (sq.type === 'normal' && (!sq.effects || sq.effects.length === 0)) {
+    addLog(`Square ${G.pos+1}: ${sq.name}. ${sq.desc}`, '');
+    updateUI();
+    setTimeout(showRollArea, 300);
+    return;
+  }
+
+  // Choice squares
+  if (sq.choice && sq.id) {
+    showChoice(sq);
+    return;
+  }
+
+  // Regular effect squares
+  showEvent(sq);
+}
+
+function showEvent(sq) {
+  waiting = true;
+  document.getElementById('roll-area').style.display = 'none';
+  document.getElementById('event-area').style.display = '';
+
+  const isGood = sq.type === 'gold' || sq.type === 'start';
+  const isBad  = sq.type === 'red';
+
+  // Icon wrap color
+  const iw = document.getElementById('ev-icon-wrap');
+  iw.className = `sq-icon-big ${isBad?'red':isGood?'gold':'special'}`;
+  document.getElementById('ev-icon').textContent = sq.icon || '📋';
+  document.getElementById('ev-type').textContent = isBad ? 'CRISIS CARD 💀' : isGood ? 'OPPORTUNITY 🃏' : 'EVENT';
+  document.getElementById('ev-title').textContent = sq.name;
+  document.getElementById('ev-desc').textContent = sq.desc;
+
+  // Effects
+  const efxDiv = document.getElementById('ev-effects');
+  efxDiv.innerHTML = '';
+  (sq.effects||[]).forEach(e => {
+    const chip = document.createElement('div');
+    const pos = e.v > 0;
+    chip.className = `effect-chip ${pos?'pos':e.v<0?'neg':'neu'}`;
+    chip.textContent = fmtEffect(e);
+    efxDiv.appendChild(chip);
+  });
+
+  // Single "Continue" button
+  const ch = document.getElementById('ev-choices');
+  ch.innerHTML = '';
+  const btn = document.createElement('button');
+  btn.className = 'choice-btn';
+  btn.innerHTML = `<span class="choice-label">Continue →</span><span class="choice-sub">Accept and move on. There is no other choice.</span>`;
+  btn.onclick = () => {
+    applyEffects(sq.effects || []);
+    logEffects(sq.name, sq.effects || [], isGood);
+    checkBurnout();
+    updateUI();
+    waiting = false;
+    showRollArea();
+  };
+  ch.appendChild(btn);
+}
+
+function showChoice(sq) {
+  waiting = true;
+  document.getElementById('roll-area').style.display = 'none';
+  document.getElementById('event-area').style.display = '';
+
+  document.getElementById('ev-icon-wrap').className = 'sq-icon-big special';
+  document.getElementById('ev-icon').textContent = sq.icon || '⚡';
+  document.getElementById('ev-type').textContent = '⚡ LIFE EVENT';
+  document.getElementById('ev-title').textContent = sq.name;
+  document.getElementById('ev-desc').textContent = sq.desc;
+  document.getElementById('ev-effects').innerHTML = '';
+
+  const ch = document.getElementById('ev-choices');
+  ch.innerHTML = '';
+
+  if (sq.id === 'headhunter') {
+    addChoiceBtn(ch, 'Stay & Negotiate 🤝', 'Roll the dice: high roll = raise, low roll = nothing.', () => {
+      const r = d6();
+      if (r >= 4) { G.salary += 4000; addLog(`Negotiated! Roll:${r} — +$4,000 🎉`, 'good'); toast('💰 Raise secured!'); }
+      else { addLog(`Negotiated. Roll:${r} — They said "let's revisit next quarter."`, 'bad'); }
+      done();
+    });
+    addChoiceBtn(ch, 'Jump Ship 🚀', 'Gain $12k but lose all Clout and go back 5 squares.', () => {
+      G.salary += 12000;
+      const lostClout = G.clout;
+      G.clout = 0;
+      G.pos = Math.max(0, G.pos - 5);
+      moveToken(G.pos+5, G.pos);
+      addLog(`Jumped ship. +$12k, -${lostClout} Clout. Updating LinkedIn...`, 'event');
+      toast('🚀 New job! New you!');
+      done();
+    });
+  }
+  else if (sq.id === 'vacation') {
+    addChoiceBtn(ch, 'Fully Disconnect 📵', '+20 WLB, +20 Sanity — but risk 250 emails on return.', () => {
+      G.wlb = clamp(G.wlb + 20); G.sanity = clamp(G.sanity + 20);
+      const r = d6();
+      if (r <= 2) { G.skipTurns++; addLog(`Returned to 250 emails. Miss 1 turn. (Roll:${r})`, 'bad'); }
+      else addLog('Returned refreshed. Only 40 emails. A miracle.', 'good');
+      done();
+    });
+    addChoiceBtn(ch, 'Working Vacation 💻', '+10 WLB, +10 Sanity — no email risk.', () => {
+      G.wlb = clamp(G.wlb + 10); G.sanity = clamp(G.sanity + 10);
+      addLog('"I barely worked." (Took 3 calls, closed 2 Jira tickets.)', 'event');
+      done();
+    });
+  }
+  else if (sq.id === 'layoff') {
+    const r = d6();
+    const txt = `(Rolling dice for you: ${DICE_EMOJI[r]} — ${r})`;
+    if (r === 1 && !G.layoffImmune) {
+      document.getElementById('ev-desc').textContent = `${sq.desc} ${txt} You were selected. Please return your badge.`;
+      addChoiceBtn(ch, 'Accept Severance Package 📦', 'Go back 8 squares. Gain a Tote Bag token.', () => {
+        G.pos = Math.max(0, G.pos - 8);
+        moveToken(G.pos+8, G.pos);
+        G.tokens.push({label:'🎒 Tote Bag', cls:''});
+        addLog('Laid off. Back 8 squares. Received: severance + tote bag.', 'bad');
+        toast('"We wish you the best in your future endeavors."');
+        done();
+      });
+    } else {
+      const survived = G.layoffImmune && r===1 ? 'People Person immunity saved you!' : 'Survived!';
+      document.getElementById('ev-desc').textContent = `${sq.desc} ${txt} ${survived} Management looked your way and moved on.`;
+      if (G.layoffImmune && r===1) G.layoffImmune = false;
+      addChoiceBtn(ch, 'Exhale → Continue', 'That was close.', () => {
+        addLog(`Layoff Roulette: survived. (Roll:${r})`, 'good');
+        done();
+      });
+    }
+  }
+
+  function done() {
+    checkBurnout();
+    updateUI();
+    waiting = false;
+    showRollArea();
+  }
+}
+
+function addChoiceBtn(parent, label, sub, fn) {
+  const btn = document.createElement('button');
+  btn.className = 'choice-btn';
+  btn.innerHTML = `<span class="choice-label">${label}</span><span class="choice-sub">${sub}</span>`;
+  btn.onclick = fn;
+  parent.appendChild(btn);
+}
+
+function applyEffects(effects) {
+  effects.forEach(e => {
+    if (e.s === 'salary') {
+      if (!G.salaryFrozen) {
+        const mult = G.arch.id === 'quiet' ? 2 : 1;
+        G.salary += e.v * mult * G.salaryMult;
+        if (G.noRaiseLeft > 0 && e.v > 0) { G.salary -= e.v * mult * G.salaryMult; G.noRaiseLeft--; }
+      }
+    }
+    if (e.s === 'sanity') G.sanity = clamp(G.sanity + e.v);
+    if (e.s === 'clout')  {
+      const mult = G.arch.id === 'quiet' ? 0.5 : G.cloutMult;
+      G.clout  = clamp(G.clout  + e.v * mult);
+    }
+    if (e.s === 'wlb')    G.wlb    = clamp(G.wlb    + e.v);
+    if (e.s === 'skip')   G.skipTurns += e.v;
+  });
+
+  // Data person Clout bonus on crisis
+  if (G.arch.id === 'data') {
+    const hasBad = effects.some(e => e.v < 0);
+    if (hasBad) { G.clout = clamp(G.clout + 8); addLog('📊 Data Guy/Gal bonus: proved the data wrong. +8 Clout.', 'good'); }
+  }
+
+  // Growth mode cost
+  if (G.mgmtMode.icon === '📈') {
+    const hasSalGain = effects.some(e=>e.s==='salary'&&e.v>0);
+    if (hasSalGain) { G.wlb = clamp(G.wlb - 5); }
+  }
+}
+
+function logEffects(name, effects, isGood) {
+  const parts = effects.map(e => {
+    const sign = e.v >= 0 ? '+' : '';
+    if (e.s === 'salary') return `${sign}$${Math.abs(e.v).toLocaleString()}`;
+    if (e.s === 'sanity') return `${sign}${e.v} Sanity`;
+    if (e.s === 'clout')  return `${sign}${e.v} Clout`;
+    if (e.s === 'wlb')    return `${sign}${e.v} WLB`;
+    if (e.s === 'skip')   return `Skip ${e.v} turn(s)`;
+    return '';
+  }).filter(Boolean).join(', ');
+  addLog(`${name}${parts ? ' — ' + parts : ''}`, isGood ? 'good' : (effects.some(e=>e.v<0)?'bad':''));
+}
+
+function fmtEffect(e) {
+  const sign = e.v >= 0 ? '+' : '';
+  if (e.s === 'salary') return `${sign}$${Math.abs(e.v).toLocaleString()}`;
+  if (e.s === 'sanity') return `${sign}${e.v} Sanity`;
+  if (e.s === 'clout')  return `${sign}${e.v} Clout`;
+  if (e.s === 'wlb')    return `${sign}${e.v} WLB`;
+  if (e.s === 'skip')   return `Skip ${e.v} turn(s)`;
+  return '';
+}
+
+// ================================================================
+// BURNOUT
+// ================================================================
+function checkBurnout() {
+  const statsBurned = ['sanity','clout','wlb'].filter(s=>G[s]<=0);
+  if (statsBurned.length > 0) {
+    G.burnouts++;
+    toast(`🔥 Burnout! (${G.burnouts}/3)`);
+    addLog(`BURNOUT EVENT ${G.burnouts}: HR sent a Slack message. It said "You're doing great." (Attached: mindfulness PDF)`, 'bad');
+    statsBurned.forEach(s=>{ G[s] = 25; });
+    G.skipTurns++;
+    if (G.burnouts >= 3) { updateUI(); endGame(true); }
+  }
+}
+
+// ================================================================
+// END GAME
+// ================================================================
+function endGame(lost=false) {
+  updateUI();
+  show('screen-end');
+
+  const screen = document.getElementById('screen-end');
+  screen.style.background = lost ? '#fff5f5' : 'var(--off)';
+
+  if (lost) {
+    document.getElementById('end-emoji').textContent = '🪦';
+    document.getElementById('end-title').textContent = '"Restructured"';
+    document.getElementById('end-sub').textContent = "Three burnouts. You were walked out quietly. IT was watching. You received a plaque reading '35 Years of Service.' You have been here 11 years. Nobody proofread it.";
+  } else {
+    const allHigh = G.salary >= 100000 && G.clout >= 50 && G.sanity >= 50;
+    const twoHigh = [G.clout >= 40, G.sanity >= 40, G.wlb >= 40].filter(Boolean).length >= 2;
+    if (allHigh) {
+      document.getElementById('end-emoji').textContent = '🥇';
+      document.getElementById('end-title').textContent = 'Legend Status';
+      document.getElementById('end-sub').textContent = "You retire to a heartfelt speech, a sheet cake, and a conference room named after you. It's the small one next to the bathrooms. But still — it's yours.";
+    } else if (twoHigh) {
+      document.getElementById('end-emoji').textContent = '🥈';
+      document.getElementById('end-title').textContent = 'Comfortable Exit';
+      document.getElementById('end-sub').textContent = "You shook hands, returned the laptop, and felt... fine. You feel fine. Your parking spot was reassigned by 9am.";
+    } else {
+      document.getElementById('end-emoji').textContent = '🥉';
+      document.getElementById('end-title').textContent = 'Out Alive';
+      document.getElementById('end-sub').textContent = "You made it. Your badge stopped working at 5pm on your last day. There was no cake. There was a Slack message with a confetti emoji.";
+    }
+  }
+
+  document.getElementById('end-stats').innerHTML = `
+    <div class="end-stat"><div class="end-stat-val">${G.salary.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})}</div><div class="end-stat-lbl">Final Salary</div></div>
+    <div class="end-stat"><div class="end-stat-val">${Math.round(G.sanity)}</div><div class="end-stat-lbl">Sanity Remaining</div></div>
+    <div class="end-stat"><div class="end-stat-val">${Math.round(G.clout)}</div><div class="end-stat-lbl">Clout Banked</div></div>
+    <div class="end-stat"><div class="end-stat-val">${Math.round(G.wlb)}</div><div class="end-stat-lbl">Work-Life Balance</div></div>
+  `;
+}
+</script>
+</body>
+</html>
